@@ -4,32 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd008fd1-f0ba-4e59-a222-2487df09cbf1" name="Changes" comment="Add world generation check">
+    <list default="true" id="dd008fd1-f0ba-4e59-a222-2487df09cbf1" name="Changes" comment="Rename the mod to RNG Optimizer">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/benchmark/java/fr/rx0kas/fasterrandom/benchmark/RandomSourceBenchmark.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/benchmark/java/fr/rx0kas/rngoptimizer/benchmark/RandomSourceBenchmark.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/client/java/fr/rx0kas/fasterrandom/client/FasterRandomClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/client/java/fr/rx0kas/rngoptimizer/client/RngOptimizerClient.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/client/java/fr/rx0kas/fasterrandom/client/mixin/ExampleClientMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/client/java/fr/rx0kas/rngoptimizer/client/mixin/ExampleClientMixin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/client/resources/fasterrandom.client.mixins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/client/resources/rngoptimizer.client.mixins.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/fasterrandom/FasterRandom.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/RngOptimizer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/fasterrandom/FasterRandomMixinPlugin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/RngOptimizerMixinPlugin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/fasterrandom/ReseedableXoroshiro.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/ReseedableXoroshiro.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/fasterrandom/mixin/LegacyRandomSourceMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/mixin/LegacyRandomSourceMixin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/fasterrandom/mixin/Xoroshiro128PlusPlusMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/mixin/Xoroshiro128PlusPlusMixin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/fasterrandom/mixin/XoroshiroRandomSourceMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/mixin/XoroshiroRandomSourceMixin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/fasterrandom/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/rngoptimizer/icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/client/java/fr/rx0kas/rngoptimizer/client/RngOptimizerClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/client/java/fr/rx0kas/rngoptimizer/client/mixin/ExampleClientMixin.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/client/resources/rngoptimizer.client.mixins.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/RngOptimizer.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/rngoptimizer/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/rngoptimizer/icon.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fasterrandom.mixins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/rngoptimizer.mixins.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/fr/rx0kas/fasterrandom/RandomTrace.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/fr/rx0kas/rngoptimizer/RandomTrace.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/fr/rx0kas/fasterrandom/VanillaParityTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/fr/rx0kas/rngoptimizer/VanillaParityTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/fasterrandom/worldgen/WorldgenDumpComparator.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/WorldgenDumpComparator.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/fasterrandom/worldgen/WorldgenDumper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/WorldgenDumper.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/fasterrandom/worldgen/mixin/MinecraftServerMixin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/mixin/MinecraftServerMixin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/worldgen/resources/fabric.mod.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/resources/fabric.mod.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/worldgen/resources/fasterrandom-worldgen.mixins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/resources/rngoptimizer-worldgen.mixins.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/WorldgenDumper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/WorldgenDumper.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -113,61 +99,61 @@
 }]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000008131360987" />
-      <entry key="MS500" value="1.0641408950180449" />
-      <entry key="S2" value="1.9709345792418862" />
-      <entry key="S5" value="3.4731666428223966" />
-      <entry key="S10" value="4.7306919537500205" />
-      <entry key="S30" value="6.083693986506627" />
-      <entry key="S60" value="6.5178118940323415" />
-      <entry key="M2" value="6.752625821179853" />
-      <entry key="M5" value="7.069555815742492" />
-      <entry key="M10" value="9.682415208256232" />
-      <entry key="M15" value="14.42997078515903" />
-      <entry key="M30" value="28.601607997876844" />
-      <entry key="H1" value="44.71712075049923" />
-      <entry key="H2" value="57.1601137535085" />
-      <entry key="H4" value="64.94006711052549" />
-      <entry key="D1" value="72.3921800071481" />
-      <entry key="W1" value="73.76778918560935" />
+      <entry key="MS100" value="1.0000655859256997" />
+      <entry key="MS500" value="1.2748590178124355" />
+      <entry key="S2" value="2.9365420554755834" />
+      <entry key="S5" value="3.9768054092297396" />
+      <entry key="S10" value="4.447557162598471" />
+      <entry key="S30" value="4.805884200037997" />
+      <entry key="S60" value="4.904913815706772" />
+      <entry key="M2" value="5.101950876287035" />
+      <entry key="M5" value="6.527961200738665" />
+      <entry key="M10" value="9.520601294149523" />
+      <entry key="M15" value="13.690518717038632" />
+      <entry key="M30" value="27.2014562343412" />
+      <entry key="H1" value="44.39884708565889" />
+      <entry key="H2" value="58.65378400975246" />
+      <entry key="H4" value="67.91683449109833" />
+      <entry key="D1" value="77.01131427072932" />
+      <entry key="W1" value="78.7122207103253" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="2.4463912446573588E-138" />
-      <entry key="S10" value="1.8014082629881852E-69" />
-      <entry key="S30" value="2.8683424900236837E-23" />
-      <entry key="S60" value="1.335871830273161E-11" />
-      <entry key="M2" value="9.97283889193304E-6" />
-      <entry key="M5" value="0.04171677234720428" />
-      <entry key="M10" value="0.8887160174756866" />
-      <entry key="M15" value="2.671219503592181" />
-      <entry key="M30" value="8.436416660379649" />
-      <entry key="H1" value="15.27692147983247" />
-      <entry key="H2" value="20.651730498090327" />
-      <entry key="H4" value="24.03805557115919" />
-      <entry key="D1" value="27.29563400849034" />
-      <entry key="W1" value="27.898240239778016" />
+      <entry key="S5" value="6.436957502649354E-178" />
+      <entry key="S10" value="2.9220625924044196E-89" />
+      <entry key="S30" value="7.26089451932177E-30" />
+      <entry key="S60" value="6.721161834018887E-15" />
+      <entry key="M2" value="2.2369618809467638E-7" />
+      <entry key="M5" value="0.009133697236989384" />
+      <entry key="M10" value="0.41584450175365906" />
+      <entry key="M15" value="1.6099839543238046" />
+      <entry key="M30" value="6.5495883671655815" />
+      <entry key="H1" value="13.460582033731386" />
+      <entry key="H2" value="19.38520710729498" />
+      <entry key="H4" value="23.28929451672068" />
+      <entry key="D1" value="27.152053832220375" />
+      <entry key="W1" value="27.877228538611252" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.595313546638683E-4" />
-      <entry key="MS500" value="0.27849597334506543" />
-      <entry key="S2" value="1.6483632829548263" />
-      <entry key="S5" value="3.3265897141849368" />
-      <entry key="S10" value="4.653496776478695" />
-      <entry key="S30" value="6.056904465567091" />
-      <entry key="S60" value="6.504268047324801" />
-      <entry key="M2" value="6.745824800075202" />
-      <entry key="M5" value="7.108173568600701" />
-      <entry key="M10" value="10.565718162840794" />
-      <entry key="M15" value="17.09189913383789" />
-      <entry key="M30" value="37.02379994816559" />
-      <entry key="H1" value="59.981081325984434" />
-      <entry key="H2" value="77.80303149688069" />
-      <entry key="H4" value="88.97297599976804" />
-      <entry key="D1" value="99.68683698413786" />
-      <entry key="W1" value="101.66588669032889" />
+      <entry key="MS100" value="0.9659996556791108" />
+      <entry key="MS500" value="1.2642941592336414" />
+      <entry key="S2" value="2.926857455600631" />
+      <entry key="S5" value="3.9711086989344184" />
+      <entry key="S10" value="4.444296692421374" />
+      <entry key="S30" value="4.804692991854806" />
+      <entry key="S60" value="4.904297471078088" />
+      <entry key="M2" value="5.101490008596557" />
+      <entry key="M5" value="6.536292193429292" />
+      <entry key="M10" value="9.933850698296366" />
+      <entry key="M15" value="15.294861228827715" />
+      <entry key="M30" value="33.73998050947996" />
+      <entry key="H1" value="57.84799879998526" />
+      <entry key="H2" value="78.03071363081948" />
+      <entry key="H4" value="91.20114004077458" />
+      <entry key="D1" value="104.16239577760884" />
+      <entry key="W1" value="106.5893065594917" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -180,6 +166,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Gradle.Build.executor": "Run",
     "Gradle.FasterRandom [benchmarkVanilla].executor": "Run",
     "Gradle.FasterRandom [genSources].executor": "Run",
     "Gradle.FasterRandom [javadoc].executor": "Run",
@@ -195,7 +182,7 @@
     "settings.editor.selected.configurable": "editor.preferences.completion.inline"
   }
 }]]></component>
-  <component name="RunManager" selected="Gradle.Minecraft Client">
+  <component name="RunManager" selected="Gradle.Build">
     <configuration name="Build" type="GradleRunConfiguration" factoryName="Gradle">
       <ExternalSystemSettings>
         <option name="executionName" value="Build" />
@@ -356,6 +343,7 @@
     <MESSAGE value="Optimized LegacyRandomSource, Xoroshiro128PlusPlus &amp; XoroshiroRandomSource" />
     <MESSAGE value="Fix warnings" />
     <MESSAGE value="Add world generation check" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add world generation check" />
+    <MESSAGE value="Rename the mod to RNG Optimizer" />
+    <option name="LAST_COMMIT_MESSAGE" value="Rename the mod to RNG Optimizer" />
   </component>
 </project>

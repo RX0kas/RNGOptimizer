@@ -42,7 +42,7 @@ import org.slf4j.LoggerFactory;
  */
 public final class WorldgenDumper {
 	public static final String DUMP_PROPERTY = "rngoptimizer.worldgenDump";
-	/** Generated but not fingerprinted chunks around each area (vanilla edge effects reach 3 chunks). */
+	/** Generated but not fingerprinted chunks around each area (features spill up to 3 chunks). */
 	private static final int MARGIN = 4;
 	private static final Logger LOGGER = LoggerFactory.getLogger("rngoptimizer-worldgen");
 
@@ -94,9 +94,9 @@ public final class WorldgenDumper {
 
 		// Generate everything first (area + margin), then fingerprint only the area.
 		// Features can spill a few chunks into their neighbours, and where they overlap the result
-		// depends on the order the worker threads generated those neighbours. That order varies
-		// between runs even in vanilla, so chunks near the edge of the generated region are not
-		// reproducible. With MARGIN generated chunks all around, the fingerprinted ones are.
+		// depends on the order those neighbours were generated. The parity runs use a single
+		// worldgen thread (-Dmax.bg.threads=1) so that order is reproducible; the margin is an
+		// extra safety so every fingerprinted chunk has all of its neighbours fully generated.
 		int generated = area.radius() + MARGIN;
 		for (int x = area.centerX() - generated; x <= area.centerX() + generated; x++) {
 			for (int z = area.centerZ() - generated; z <= area.centerZ() + generated; z++) {

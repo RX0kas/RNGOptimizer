@@ -8,26 +8,15 @@
 		"RX0kas"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/RX0kas/fasterrandom",
+		"sources": "https://github.com/RX0kas/fasterrandom",
+		"issues": "https://github.com/RX0kas/fasterrandom/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/rngoptimizer/icon.png",
 	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"fr.rx0kas.rngoptimizer.RngOptimizer"
-		],
-		"client": [
-			"fr.rx0kas.rngoptimizer.client.RngOptimizerClient"
-		]
-	},
 	"mixins": [
-		"rngoptimizer.mixins.json",
-		{
-			"config": "rngoptimizer.client.mixins.json",
-			"environment": "client"
-		}
+		"rngoptimizer.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
