@@ -149,3 +149,97 @@ tasks.register("benchmarkPatched", JavaExec) {
 
 // Never run the two benchmark sets at the same time (JMH lock, and they would skew each other).
 tasks.named("benchmarkPatched") { mustRunAfter tasks.named("benchmarkVanilla") }
+
+// ---------------------------------------------------------------------------------------------
+// World generation parity: generates the same chunks on a real dedicated server three times
+// (vanilla RNG, vanilla RNG again as a control, FasterRandom) and compares them.
+//   ./gradlew checkWorldgenParity [-PworldgenSeed=123] [-PworldgenRadius=16]
+// "Vanilla" = this mod loaded with -Dfasterrandom.disableMixins=true, so the only difference
+// between the runs is FasterRandom's mixins.
+// ---------------------------------------------------------------------------------------------
+sourceSets {
+	worldgen {
+		compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+	}
+}
+
+loom {
+	mods {
+		"fasterrandom-worldgen" {
+			sourceSet sourceSets.worldgen
+		}
+	}
+}
+
+def worldgenSeed = providers.gradleProperty("worldgenSeed").getOrElse("-4172144997902289642")
+def worldgenRadius = providers.gradleProperty("worldgenRadius").getOrElse("16")
+// Diagnostics: -PworldgenDetail=minecraft:the_nether:-6:-4,... dumps those chunks block by block.
+def worldgenDetail = providers.gradleProperty("worldgenDetail").getOrNull()
+def worldgenOutDir = layout.buildDirectory.dir("worldgen").get().asFile
+def worldgenRuns = [
+	worldgenVanilla       : [mixins: false, port: 25801],
+	worldgenVanillaControl: [mixins: false, port: 25802],
+	worldgenModded        : [mixins: true, port: 25803],
+]
+
+worldgenRuns.each { runName, cfg ->
+	def serverDir = file("run/${runName}")
+	def dump = new File(worldgenOutDir, "${runName}.txt")
+
+	loom.runs.register(runName) {
+		server()
+		configName = "Worldgen parity: ${runName}"
+		ideConfigGenerated false
+		runDir "run/${runName}"
+		source sourceSets.worldgen
+		vmArg "-Dfasterrandom.worldgenDump=${dump.absolutePath}"
+		vmArg "-Dfasterrandom.worldgenRadius=${worldgenRadius}"
+		// One worldgen thread: with several, the order in which neighbouring chunks are decorated
+		// varies between runs, and some features (e.g. huge crimson fungi) depend on that order,
+		// so even two vanilla runs would differ. Single-threaded, generation is fully reproducible.
+		vmArg "-Dmax.bg.threads=1"
+		if (!cfg.mixins) {
+			vmArg "-Dfasterrandom.disableMixins=true"
+		}
+		if (worldgenDetail != null) {
+			vmArg "-Dfasterrandom.worldgenDetail=${worldgenDetail}"
+		}
+	}
+
+	def taskName = "run" + runName.capitalize()
+	def port = cfg.port
+	tasks.named(taskName) {
+		group = "verification"
+		outputs.upToDateWhen { false }
+		doFirst {
+			// Fresh world every time, fixed seed, no watchdog (the dump runs inside one long tick).
+			new File(serverDir, "world").deleteDir()
+			dump.delete()
+			new File(dump.path + ".detail.txt").delete()
+			serverDir.mkdirs()
+			new File(serverDir, "eula.txt").text = "eula=true\n"
+			new File(serverDir, "server.properties").text = [
+				"level-seed=${worldgenSeed}",
+				"level-name=world",
+				"online-mode=false",
+				"server-port=${port}",
+				"max-tick-time=-1",
+				"spawn-protection=0",
+				"sync-chunk-writes=false",
+			].join("\n") + "\n"
+		}
+	}
+}
+
+tasks.named("runWorldgenVanillaControl") { mustRunAfter tasks.named("runWorldgenVanilla") }
+tasks.named("runWorldgenModded") { mustRunAfter tasks.named("runWorldgenVanillaControl") }
+
+tasks.register("checkWorldgenParity", JavaExec) {
+	group = "verification"
+	description = "Generates the same world with and without FasterRandom and checks they are identical."
+	dependsOn worldgenRuns.keySet().collect { "run" + it.capitalize() }
+	classpath = sourceSets.worldgen.runtimeClasspath
+	mainClass = "fr.rx0kas.fasterrandom.worldgen.WorldgenDumpComparator"
+	args worldgenRuns.keySet().collect { new File(worldgenOutDir, "${it}.txt").absolutePath }
+}
