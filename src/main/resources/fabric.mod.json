@@ -3,15 +3,15 @@
 	"id": "fasterrandom",
 	"version": "${version}",
 	"name": "FasterRandom",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "This mod aims to optimize the random number generator of minecraft",
 	"authors": [
-		"Me!"
+		"RX0kas"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/fasterrandom/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -32,7 +32,6 @@
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.4",
-		"java": ">=25",
-		"fabric-api": "*"
+		"java": ">=25"
 	}
 }
