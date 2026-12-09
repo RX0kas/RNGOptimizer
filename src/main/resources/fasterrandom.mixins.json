@@ -3,7 +3,9 @@
 	"package": "fr.rx0kas.fasterrandom.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"LegacyRandomSourceMixin",
+		"Xoroshiro128PlusPlusMixin",
+		"XoroshiroRandomSourceMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

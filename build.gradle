@@ -9,6 +9,7 @@ repositories {
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
 	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
 	// for more information about repositories.
+	mavenCentral();
 }
 
 loom {
@@ -26,6 +27,15 @@ dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
 }
 
 processResources {
@@ -76,3 +86,66 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+// ---------------------------------------------------------------------------------------------
+// Benchmarks: the same JMH benchmarks run against vanilla Minecraft classes and against the
+// classes exactly as the mixins rewrite them (exported by Mixin during the test run).
+//   ./gradlew benchmarkVanilla benchmarkPatched
+// Extra JMH arguments: -Pjmh="LegacyRandom -f 2"
+// ---------------------------------------------------------------------------------------------
+sourceSets {
+	benchmark {
+		compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+	}
+}
+
+dependencies {
+	benchmarkImplementation "org.openjdk.jmh:jmh-core:${project.jmh_version}"
+	benchmarkAnnotationProcessor "org.openjdk.jmh:jmh-generator-annprocess:${project.jmh_version}"
+}
+
+def mixinExportDir = layout.projectDirectory.dir(".mixin.out/class")
+def patchedClassesDir = layout.buildDirectory.dir("patched-classes")
+
+test {
+	// Make Mixin write the transformed Minecraft classes to .mixin.out/ for the benchmark.
+	systemProperty "mixin.debug.export", "true"
+	outputs.dir(mixinExportDir)
+}
+
+def collectPatchedClasses = tasks.register("collectPatchedClasses", Sync) {
+	dependsOn tasks.named("test")
+	from(mixinExportDir) {
+		include "net/minecraft/world/level/levelgen/LegacyRandomSource.class"
+		include "net/minecraft/world/level/levelgen/XoroshiroRandomSource.class"
+		include "net/minecraft/world/level/levelgen/Xoroshiro128PlusPlus.class"
+	}
+	into patchedClassesDir
+}
+
+def jmhOutDir = layout.buildDirectory.dir("jmh").get().asFile
+def jmhArgs = (providers.gradleProperty("jmh").getOrElse("-f 1 -wi 3 -w 1s -i 5 -r 1s -prof gc")).tokenize(" ")
+
+tasks.register("benchmarkVanilla", JavaExec) {
+	group = "benchmark"
+	description = "Runs the JMH benchmarks against unmodified Minecraft classes."
+	classpath = sourceSets.benchmark.runtimeClasspath
+	mainClass = "org.openjdk.jmh.Main"
+	args jmhArgs + ["-rf", "json", "-rff", new File(jmhOutDir, "vanilla.json").path]
+	doFirst { jmhOutDir.mkdirs() }
+}
+
+tasks.register("benchmarkPatched", JavaExec) {
+	group = "benchmark"
+	description = "Runs the JMH benchmarks against the mixin-patched Minecraft classes."
+	dependsOn collectPatchedClasses
+	// Patched classes first, so they shadow the vanilla ones from the Minecraft jar.
+	classpath = files(patchedClassesDir) + sourceSets.benchmark.runtimeClasspath
+	mainClass = "org.openjdk.jmh.Main"
+	args jmhArgs + ["-rf", "json", "-rff", new File(jmhOutDir, "patched.json").path]
+	doFirst { jmhOutDir.mkdirs() }
+}
+
+// Never run the two benchmark sets at the same time (JMH lock, and they would skew each other).
+tasks.named("benchmarkPatched") { mustRunAfter tasks.named("benchmarkVanilla") }
