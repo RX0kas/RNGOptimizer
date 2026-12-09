@@ -20,6 +20,19 @@ All changes are made with mixins and produce exactly the same numbers as vanilla
 Vanilla uses the compare-and-swap only to crash when two threads use the same `LegacyRandomSource`;
 that check is removed.
 
+## Compatibility with other mods
+
+These mixins replace whole methods, which would break another mod that also modifies them. So at
+startup, if another mod's mixins target one of these classes, RNG Optimizer leaves that class vanilla
+and logs which mod caused it, e.g.:
+
+```
+asyncparticles-common.mixins.json also modifies LegacyRandomSource: RNG Optimizer leaves it vanilla for compatibility
+```
+
+The other optimizations stay active. This matters for mods like AsyncParticles, which use
+`LegacyRandomSource` from several threads: the single-threaded optimization would not be correct there.
+
 ## Development
 
 | Command | What it does |

@@ -3,6 +3,8 @@
 	"package": "fr.rx0kas.rngoptimizer.mixin",
 	"plugin": "fr.rx0kas.rngoptimizer.RngOptimizerMixinPlugin",
 	"compatibilityLevel": "JAVA_25",
+	"priority": 100000,
+	"mixinPriority": 1000,
 	"mixins": [
 		"LegacyRandomSourceMixin",
 		"Xoroshiro128PlusPlusMixin",

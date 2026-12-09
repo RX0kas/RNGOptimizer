@@ -4,18 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="dd008fd1-f0ba-4e59-a222-2487df09cbf1" name="Changes" comment="Rename the mod to RNG Optimizer">
+    <list default="true" id="dd008fd1-f0ba-4e59-a222-2487df09cbf1" name="Changes" comment="Fix">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gradle.properties" beforeDir="false" afterPath="$PROJECT_DIR$/gradle.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/client/java/fr/rx0kas/rngoptimizer/client/RngOptimizerClient.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/client/java/fr/rx0kas/rngoptimizer/client/mixin/ExampleClientMixin.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/client/resources/rngoptimizer.client.mixins.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/RngOptimizer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/assets/rngoptimizer/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/assets/rngoptimizer/icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/fabric.mod.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/WorldgenDumper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/worldgen/java/fr/rx0kas/rngoptimizer/worldgen/WorldgenDumper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/RngOptimizerMixinPlugin.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/fr/rx0kas/rngoptimizer/RngOptimizerMixinPlugin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/rngoptimizer.mixins.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/rngoptimizer.mixins.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,75 +78,75 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "RX0kas"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RX0kas&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/RX0kas/fasterrandom.git",
-    "accountId": "9c5c725c-92fd-430d-a425-9a15c2c4985d"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/RX0kas/fasterrandom.git&quot;,
+    &quot;accountId&quot;: &quot;9c5c725c-92fd-430d-a425-9a15c2c4985d&quot;
   }
-}]]></component>
+}</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000655859256997" />
-      <entry key="MS500" value="1.2748590178124355" />
-      <entry key="S2" value="2.9365420554755834" />
-      <entry key="S5" value="3.9768054092297396" />
-      <entry key="S10" value="4.447557162598471" />
-      <entry key="S30" value="4.805884200037997" />
-      <entry key="S60" value="4.904913815706772" />
-      <entry key="M2" value="5.101950876287035" />
-      <entry key="M5" value="6.527961200738665" />
-      <entry key="M10" value="9.520601294149523" />
-      <entry key="M15" value="13.690518717038632" />
-      <entry key="M30" value="27.2014562343412" />
-      <entry key="H1" value="44.39884708565889" />
-      <entry key="H2" value="58.65378400975246" />
-      <entry key="H4" value="67.91683449109833" />
-      <entry key="D1" value="77.01131427072932" />
-      <entry key="W1" value="78.7122207103253" />
+      <entry key="MS100" value="1.0000000087846814" />
+      <entry key="MS500" value="1.0470709811796337" />
+      <entry key="S2" value="2.499281909664134" />
+      <entry key="S5" value="4.369970063337274" />
+      <entry key="S10" value="5.478689529128819" />
+      <entry key="S30" value="6.437770520977382" />
+      <entry key="S60" value="6.713192001060854" />
+      <entry key="M2" value="6.953625390147321" />
+      <entry key="M5" value="8.294770857879275" />
+      <entry key="M10" value="11.306001882185535" />
+      <entry key="M15" value="15.083808702840319" />
+      <entry key="M30" value="27.917736624242693" />
+      <entry key="H1" value="45.93860292819836" />
+      <entry key="H2" value="61.929846699819954" />
+      <entry key="H4" value="72.72569919480843" />
+      <entry key="D1" value="83.59157927392522" />
+      <entry key="W1" value="85.65079136702929" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="6.436957502649354E-178" />
-      <entry key="S10" value="2.9220625924044196E-89" />
-      <entry key="S30" value="7.26089451932177E-30" />
-      <entry key="S60" value="6.721161834018887E-15" />
-      <entry key="M2" value="2.2369618809467638E-7" />
-      <entry key="M5" value="0.009133697236989384" />
-      <entry key="M10" value="0.41584450175365906" />
-      <entry key="M15" value="1.6099839543238046" />
-      <entry key="M30" value="6.5495883671655815" />
-      <entry key="H1" value="13.460582033731386" />
-      <entry key="H2" value="19.38520710729498" />
-      <entry key="H4" value="23.28929451672068" />
-      <entry key="D1" value="27.152053832220375" />
-      <entry key="W1" value="27.877228538611252" />
+      <entry key="S5" value="6.525239407997888E-219" />
+      <entry key="S10" value="9.30352263952669E-110" />
+      <entry key="S30" value="1.0681758684856507E-36" />
+      <entry key="S60" value="2.577927325471406E-18" />
+      <entry key="M2" value="4.3809847581558955E-9" />
+      <entry key="M5" value="0.0018941391256506765" />
+      <entry key="M10" value="0.1893710535775399" />
+      <entry key="M15" value="0.9529643091376764" />
+      <entry key="M30" value="5.038967414789521" />
+      <entry key="H1" value="11.806675065738341" />
+      <entry key="H2" value="18.155254083209957" />
+      <entry key="H4" value="22.53835815799473" />
+      <entry key="D1" value="27.004139521578182" />
+      <entry key="W1" value="27.85548274545897" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9659996556791108" />
-      <entry key="MS500" value="1.2642941592336414" />
-      <entry key="S2" value="2.926857455600631" />
-      <entry key="S5" value="3.9711086989344184" />
-      <entry key="S10" value="4.444296692421374" />
-      <entry key="S30" value="4.804692991854806" />
-      <entry key="S60" value="4.904297471078088" />
-      <entry key="M2" value="5.101490008596557" />
-      <entry key="M5" value="6.536292193429292" />
-      <entry key="M10" value="9.933850698296366" />
-      <entry key="M15" value="15.294861228827715" />
-      <entry key="M30" value="33.73998050947996" />
-      <entry key="H1" value="57.84799879998526" />
-      <entry key="H2" value="78.03071363081948" />
-      <entry key="H4" value="91.20114004077458" />
-      <entry key="D1" value="104.16239577760884" />
-      <entry key="W1" value="106.5893065594917" />
+      <entry key="MS100" value="0.9460576544571406" />
+      <entry key="MS500" value="1.0352349159933598" />
+      <entry key="S2" value="2.491223142339323" />
+      <entry key="S5" value="4.3642977345403855" />
+      <entry key="S10" value="5.475144361747396" />
+      <entry key="S30" value="6.436386522161268" />
+      <entry key="S60" value="6.712471071811126" />
+      <entry key="M2" value="6.953248561590159" />
+      <entry key="M5" value="8.29634958472956" />
+      <entry key="M10" value="11.494116374921473" />
+      <entry key="M15" value="16.033383867200477" />
+      <entry key="M30" value="32.94816681365743" />
+      <entry key="H1" value="57.735239615790036" />
+      <entry key="H2" value="80.07734223149455" />
+      <entry key="H4" value="95.25922612097833" />
+      <entry key="D1" value="110.59475124558011" />
+      <entry key="W1" value="113.50613145985449" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -164,24 +157,24 @@
     <option name="flattenModules" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.Build.executor": "Run",
-    "Gradle.FasterRandom [benchmarkVanilla].executor": "Run",
-    "Gradle.FasterRandom [genSources].executor": "Run",
-    "Gradle.FasterRandom [javadoc].executor": "Run",
-    "Gradle.FasterRandom [microsoftLogin].executor": "Run",
-    "Gradle.Minecraft Client.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/nathan/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-common-deobf/26.4/minecraft-common-deobf-26.4-sources.jar",
-    "settings.editor.selected.configurable": "editor.preferences.completion.inline"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Build.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.FasterRandom [benchmarkVanilla].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.FasterRandom [genSources].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.FasterRandom [javadoc].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.FasterRandom [microsoftLogin].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Minecraft Client.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/nathan/.gradle/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-common-deobf/26.4/minecraft-common-deobf-26.4-sources.jar&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.completion.inline&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Gradle.Build">
     <configuration name="Build" type="GradleRunConfiguration" factoryName="Gradle">
       <ExternalSystemSettings>
@@ -344,6 +337,7 @@
     <MESSAGE value="Fix warnings" />
     <MESSAGE value="Add world generation check" />
     <MESSAGE value="Rename the mod to RNG Optimizer" />
-    <option name="LAST_COMMIT_MESSAGE" value="Rename the mod to RNG Optimizer" />
+    <MESSAGE value="Cleanup the mess" />
+    <option name="LAST_COMMIT_MESSAGE" value="Cleanup the mess" />
   </component>
 </project>
