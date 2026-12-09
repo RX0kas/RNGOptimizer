@@ -82,7 +82,7 @@ public final class RandomTrace {
 		return z ^ z >>> 31;
 	}
 
-	public static void main(final String[] args) {
+	public static void main() {
 		for (String source : SOURCES) {
 			LongFunction<RandomSource> factory = factory(source);
 			StringBuilder line = new StringBuilder("\t\tMap.entry(\"").append(source).append("\", new long[] {");

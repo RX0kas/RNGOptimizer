@@ -82,7 +82,7 @@ public abstract class LegacyRandomSourceMixin {
 	public double nextGaussian() {
 		MarsagliaPolarGaussian gaussian = this.fasterrandom$gaussian;
 		if (gaussian == null) {
-			gaussian = new MarsagliaPolarGaussian((RandomSource)(Object)this);
+			gaussian = new MarsagliaPolarGaussian((RandomSource)this);
 			this.fasterrandom$gaussian = gaussian;
 		}
 

@@ -36,7 +36,7 @@ public abstract class XoroshiroRandomSourceMixin {
 	private @Nullable MarsagliaPolarGaussian fasterrandom$gaussian;
 
 	@WrapOperation(
-		method = "<init>",
+		method = "<init>*",
 		at = @At(value = "NEW", target = "net/minecraft/world/level/levelgen/MarsagliaPolarGaussian")
 	)
 	private @Nullable MarsagliaPolarGaussian fasterrandom$skipEagerGaussian(
@@ -69,7 +69,7 @@ public abstract class XoroshiroRandomSourceMixin {
 	public double nextGaussian() {
 		MarsagliaPolarGaussian gaussian = this.fasterrandom$gaussian;
 		if (gaussian == null) {
-			gaussian = new MarsagliaPolarGaussian((RandomSource)(Object)this);
+			gaussian = new MarsagliaPolarGaussian((RandomSource)this);
 			this.fasterrandom$gaussian = gaussian;
 		}
 
