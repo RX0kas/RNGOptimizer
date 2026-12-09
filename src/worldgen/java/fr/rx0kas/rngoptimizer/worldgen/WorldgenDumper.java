@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom.worldgen;
+package fr.rx0kas.rngoptimizer.worldgen;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -37,14 +37,14 @@ import org.slf4j.LoggerFactory;
  * Generates a fixed set of chunks and writes one line per chunk:
  * {@code <dimension> <x> <z> blocks=<hash> biomes=<hash> blockEntities=<hash> structures=<hash> entities=<hash>}.
  *
- * <p>Enabled with {@code -Dfasterrandom.worldgenDump=<output file>}. Overworld radius can be changed
- * with {@code -Dfasterrandom.worldgenRadius=<chunks>} (default 16).
+ * <p>Enabled with {@code -Drngoptimizer.worldgenDump=<output file>}. Overworld radius can be changed
+ * with {@code -Drngoptimizer.worldgenRadius=<chunks>} (default 16).
  */
 public final class WorldgenDumper {
-	public static final String DUMP_PROPERTY = "fasterrandom.worldgenDump";
+	public static final String DUMP_PROPERTY = "rngoptimizer.worldgenDump";
 	/** Generated but not fingerprinted chunks around each area (vanilla edge effects reach 3 chunks). */
 	private static final int MARGIN = 4;
-	private static final Logger LOGGER = LoggerFactory.getLogger("fasterrandom-worldgen");
+	private static final Logger LOGGER = LoggerFactory.getLogger("rngoptimizer-worldgen");
 
 	private WorldgenDumper() {
 	}
@@ -58,7 +58,7 @@ public final class WorldgenDumper {
 
 	public static void dump(final MinecraftServer server) {
 		Path output = Path.of(System.getProperty(DUMP_PROPERTY));
-		int overworldRadius = Integer.getInteger("fasterrandom.worldgenRadius", 16);
+		int overworldRadius = Integer.getInteger("rngoptimizer.worldgenRadius", 16);
 		List<Area> areas = List.of(
 			new Area(Level.OVERWORLD, 0, 0, overworldRadius),
 			new Area(Level.NETHER, 0, 0, 6),
@@ -137,11 +137,11 @@ public final class WorldgenDumper {
 	}
 
 	/**
-	 * Diagnostics: {@code -Dfasterrandom.worldgenDetail=minecraft:the_nether:-6:-4,...} writes every
+	 * Diagnostics: {@code -Drngoptimizer.worldgenDetail=minecraft:the_nether:-6:-4,...} writes every
 	 * non-air block of those chunks to {@code <dump>.detail.txt}, to diff two runs block by block.
 	 */
 	private static void writeDetails(final String dimension, final List<LevelChunk> chunks) throws IOException {
-		String wanted = System.getProperty("fasterrandom.worldgenDetail");
+		String wanted = System.getProperty("rngoptimizer.worldgenDetail");
 		if (wanted == null) {
 			return;
 		}
@@ -240,7 +240,7 @@ public final class WorldgenDumper {
 		return h;
 	}
 
-	/** True when FasterRandom's mixins were applied (they leave the vanilla AtomicLong field null). */
+	/** True when RNG Optimizer's mixins were applied (they leave the vanilla AtomicLong field null). */
 	private static boolean isRandomPatched() {
 		try {
 			Field seed = LegacyRandomSource.class.getDeclaredField("seed");

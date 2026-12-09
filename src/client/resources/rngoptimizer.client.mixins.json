@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "fr.rx0kas.fasterrandom.client.mixin",
+	"package": "fr.rx0kas.rngoptimizer.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"ExampleClientMixin"

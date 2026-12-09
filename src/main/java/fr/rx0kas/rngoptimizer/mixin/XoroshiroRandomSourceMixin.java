@@ -1,8 +1,8 @@
-package fr.rx0kas.fasterrandom.mixin;
+package fr.rx0kas.rngoptimizer.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import fr.rx0kas.fasterrandom.ReseedableXoroshiro;
+import fr.rx0kas.rngoptimizer.ReseedableXoroshiro;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.MarsagliaPolarGaussian;
 import net.minecraft.world.level.levelgen.RandomSupport;
@@ -33,13 +33,13 @@ public abstract class XoroshiroRandomSourceMixin {
 	private Xoroshiro128PlusPlus randomNumberGenerator;
 
 	@Unique
-	private @Nullable MarsagliaPolarGaussian fasterrandom$gaussian;
+	private @Nullable MarsagliaPolarGaussian rngoptimizer$gaussian;
 
 	@WrapOperation(
 		method = "<init>*",
 		at = @At(value = "NEW", target = "net/minecraft/world/level/levelgen/MarsagliaPolarGaussian")
 	)
-	private @Nullable MarsagliaPolarGaussian fasterrandom$skipEagerGaussian(
+	private @Nullable MarsagliaPolarGaussian rngoptimizer$skipEagerGaussian(
 		final RandomSource source, final Operation<MarsagliaPolarGaussian> original
 	) {
 		return null;
@@ -55,9 +55,9 @@ public abstract class XoroshiroRandomSourceMixin {
 		long lo = seed ^ RandomSupport.SILVER_RATIO_64;
 		long hi = lo + RandomSupport.GOLDEN_RATIO_64;
 		((ReseedableXoroshiro)this.randomNumberGenerator)
-			.fasterrandom$reseed(RandomSupport.mixStafford13(lo), RandomSupport.mixStafford13(hi));
-		if (this.fasterrandom$gaussian != null) {
-			this.fasterrandom$gaussian.reset();
+			.rngoptimizer$reseed(RandomSupport.mixStafford13(lo), RandomSupport.mixStafford13(hi));
+		if (this.rngoptimizer$gaussian != null) {
+			this.rngoptimizer$gaussian.reset();
 		}
 	}
 
@@ -67,10 +67,10 @@ public abstract class XoroshiroRandomSourceMixin {
 	 */
 	@Overwrite
 	public double nextGaussian() {
-		MarsagliaPolarGaussian gaussian = this.fasterrandom$gaussian;
+		MarsagliaPolarGaussian gaussian = this.rngoptimizer$gaussian;
 		if (gaussian == null) {
 			gaussian = new MarsagliaPolarGaussian((RandomSource)this);
-			this.fasterrandom$gaussian = gaussian;
+			this.rngoptimizer$gaussian = gaussian;
 		}
 
 		return gaussian.nextGaussian();

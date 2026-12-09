@@ -1,4 +1,4 @@
-# FasterRandom
+# RNG Optimizer
 
 ## Setup
 

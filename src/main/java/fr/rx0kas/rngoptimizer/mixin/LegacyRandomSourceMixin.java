@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom.mixin;
+package fr.rx0kas.rngoptimizer.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -28,16 +28,16 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(LegacyRandomSource.class)
 public abstract class LegacyRandomSourceMixin {
 	@Unique
-	private long fasterrandom$seed;
+	private long rngoptimizer$seed;
 
 	@Unique
-	private @Nullable MarsagliaPolarGaussian fasterrandom$gaussian;
+	private @Nullable MarsagliaPolarGaussian rngoptimizer$gaussian;
 
 	@WrapOperation(
 		method = "<init>",
 		at = @At(value = "NEW", target = "java/util/concurrent/atomic/AtomicLong")
 	)
-	private @Nullable AtomicLong fasterrandom$skipAtomicSeed(final Operation<AtomicLong> original) {
+	private @Nullable AtomicLong rngoptimizer$skipAtomicSeed(final Operation<AtomicLong> original) {
 		return null;
 	}
 
@@ -45,7 +45,7 @@ public abstract class LegacyRandomSourceMixin {
 		method = "<init>",
 		at = @At(value = "NEW", target = "net/minecraft/world/level/levelgen/MarsagliaPolarGaussian")
 	)
-	private @Nullable MarsagliaPolarGaussian fasterrandom$skipEagerGaussian(
+	private @Nullable MarsagliaPolarGaussian rngoptimizer$skipEagerGaussian(
 		final RandomSource source, final Operation<MarsagliaPolarGaussian> original
 	) {
 		return null;
@@ -57,9 +57,9 @@ public abstract class LegacyRandomSourceMixin {
 	 */
 	@Overwrite
 	public void setSeed(final long seed) {
-		this.fasterrandom$seed = (seed ^ 25214903917L) & 281474976710655L;
-		if (this.fasterrandom$gaussian != null) {
-			this.fasterrandom$gaussian.reset();
+		this.rngoptimizer$seed = (seed ^ 25214903917L) & 281474976710655L;
+		if (this.rngoptimizer$gaussian != null) {
+			this.rngoptimizer$gaussian.reset();
 		}
 	}
 
@@ -69,8 +69,8 @@ public abstract class LegacyRandomSourceMixin {
 	 */
 	@Overwrite
 	public int next(final int bits) {
-		long newSeed = this.fasterrandom$seed * 25214903917L + 11L & 281474976710655L;
-		this.fasterrandom$seed = newSeed;
+		long newSeed = this.rngoptimizer$seed * 25214903917L + 11L & 281474976710655L;
+		this.rngoptimizer$seed = newSeed;
 		return (int)(newSeed >> 48 - bits);
 	}
 
@@ -80,10 +80,10 @@ public abstract class LegacyRandomSourceMixin {
 	 */
 	@Overwrite
 	public double nextGaussian() {
-		MarsagliaPolarGaussian gaussian = this.fasterrandom$gaussian;
+		MarsagliaPolarGaussian gaussian = this.rngoptimizer$gaussian;
 		if (gaussian == null) {
 			gaussian = new MarsagliaPolarGaussian((RandomSource)this);
-			this.fasterrandom$gaussian = gaussian;
+			this.rngoptimizer$gaussian = gaussian;
 		}
 
 		return gaussian.nextGaussian();

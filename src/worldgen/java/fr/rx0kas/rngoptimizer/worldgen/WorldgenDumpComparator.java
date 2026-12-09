@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom.worldgen;
+package fr.rx0kas.rngoptimizer.worldgen;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -47,7 +47,7 @@ public final class WorldgenDumpComparator {
 		}
 
 		boolean controlOk = compare("vanilla vs vanilla (control)", vanilla, control, problems);
-		boolean moddedOk = compare("vanilla vs FasterRandom", vanilla, modded, problems);
+		boolean moddedOk = compare("vanilla vs RNG Optimizer", vanilla, modded, problems);
 
 		if (!problems.isEmpty() || !controlOk || !moddedOk) {
 			System.out.println();
@@ -60,7 +60,7 @@ public final class WorldgenDumpComparator {
 		}
 
 		System.out.println();
-		System.out.println("OK: world generation with FasterRandom is identical to vanilla (seed " + vanilla.header().get("seed") + ").");
+		System.out.println("OK: world generation with RNG Optimizer is identical to vanilla (seed " + vanilla.header().get("seed") + ").");
 	}
 
 	private static void expectPatched(final Dump dump, final boolean expected, final List<String> problems) {

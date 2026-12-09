@@ -1,12 +1,12 @@
 {
 	"schemaVersion": 1,
-	"id": "fasterrandom-worldgen",
+	"id": "rngoptimizer-worldgen",
 	"version": "0.0.0",
-	"name": "FasterRandom world generation parity check",
+	"name": "RNG Optimizer world generation parity check",
 	"description": "Development-only: dumps a fingerprint of freshly generated chunks, then stops the server.",
 	"environment": "server",
-	"mixins": ["fasterrandom-worldgen.mixins.json"],
+	"mixins": ["rngoptimizer-worldgen.mixins.json"],
 	"depends": {
-		"fasterrandom": "*"
+		"rngoptimizer": "*"
 	}
 }

@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "fr.rx0kas.fasterrandom.worldgen.mixin",
+	"package": "fr.rx0kas.rngoptimizer.worldgen.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"server": [
 		"MinecraftServerMixin"

@@ -1,6 +1,6 @@
-package fr.rx0kas.fasterrandom.mixin;
+package fr.rx0kas.rngoptimizer.mixin;
 
-import fr.rx0kas.fasterrandom.ReseedableXoroshiro;
+import fr.rx0kas.rngoptimizer.ReseedableXoroshiro;
 import net.minecraft.world.level.levelgen.RandomSupport;
 import net.minecraft.world.level.levelgen.Xoroshiro128PlusPlus;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,7 +20,7 @@ public abstract class Xoroshiro128PlusPlusMixin implements ReseedableXoroshiro {
 
 	/** Same logic as the {@code Xoroshiro128PlusPlus(long, long)} constructor. */
 	@Override
-	public void fasterrandom$reseed(final long seedLo, final long seedHi) {
+	public void rngoptimizer$reseed(final long seedLo, final long seedHi) {
 		if ((seedLo | seedHi) == 0L) {
 			this.seedLo = RandomSupport.GOLDEN_RATIO_64;
 			this.seedHi = RandomSupport.SILVER_RATIO_64;

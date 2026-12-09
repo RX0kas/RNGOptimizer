@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom;
+package fr.rx0kas.rngoptimizer;
 
 import java.util.function.LongFunction;
 import net.minecraft.util.RandomSource;
@@ -70,6 +70,8 @@ public final class RandomTrace {
 			h = mix(h, fork.nextLong());
 			h = mix(h, Double.doubleToRawLongBits(fork.nextGaussian()));
 			h = mix(h, random.forkPositional().at(round, -64 + round, 1000 * round).nextLong());
+			// Arbitrary test input, NOT the mod id: the vanilla reference hashes were generated with
+			// this exact string, so it must never change (it predates the rename to RNG Optimizer).
 			h = mix(h, random.forkPositional().fromHashOf("fasterrandom:" + round).nextLong());
 		}
 

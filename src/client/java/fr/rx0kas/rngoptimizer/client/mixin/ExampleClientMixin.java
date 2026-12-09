@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom.client.mixin;
+package fr.rx0kas.rngoptimizer.client.mixin;
 
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

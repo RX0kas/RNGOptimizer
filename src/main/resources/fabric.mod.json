@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "fasterrandom",
+	"id": "rngoptimizer",
 	"version": "${version}",
-	"name": "FasterRandom",
-	"description": "This mod aims to optimize the random number generator of minecraft",
+	"name": "RNG Optimizer",
+	"description": "Optimizes Minecraft's random number generator for better performance, with 100% vanilla-identical results: same seeds, same worlds, same loot.",
 	"authors": [
 		"RX0kas"
 	],
@@ -12,20 +12,20 @@
 		"sources": "https://github.com/FabricMC/fabric-example-mod"
 	},
 	"license": "MIT",
-	"icon": "assets/fasterrandom/icon.png",
+	"icon": "assets/rngoptimizer/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"fr.rx0kas.fasterrandom.FasterRandom"
+			"fr.rx0kas.rngoptimizer.RngOptimizer"
 		],
 		"client": [
-			"fr.rx0kas.fasterrandom.client.FasterRandomClient"
+			"fr.rx0kas.rngoptimizer.client.RngOptimizerClient"
 		]
 	},
 	"mixins": [
-		"fasterrandom.mixins.json",
+		"rngoptimizer.mixins.json",
 		{
-			"config": "fasterrandom.client.mixins.json",
+			"config": "rngoptimizer.client.mixins.json",
 			"environment": "client"
 		}
 	],

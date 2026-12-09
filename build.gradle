@@ -16,7 +16,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"fasterrandom" {
+		"rngoptimizer" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -152,10 +152,10 @@ tasks.named("benchmarkPatched") { mustRunAfter tasks.named("benchmarkVanilla") }
 
 // ---------------------------------------------------------------------------------------------
 // World generation parity: generates the same chunks on a real dedicated server three times
-// (vanilla RNG, vanilla RNG again as a control, FasterRandom) and compares them.
+// (vanilla RNG, vanilla RNG again as a control, RNG Optimizer) and compares them.
 //   ./gradlew checkWorldgenParity [-PworldgenSeed=123] [-PworldgenRadius=16]
-// "Vanilla" = this mod loaded with -Dfasterrandom.disableMixins=true, so the only difference
-// between the runs is FasterRandom's mixins.
+// "Vanilla" = this mod loaded with -Drngoptimizer.disableMixins=true, so the only difference
+// between the runs is RNG Optimizer's mixins.
 // ---------------------------------------------------------------------------------------------
 sourceSets {
 	worldgen {
@@ -166,7 +166,7 @@ sourceSets {
 
 loom {
 	mods {
-		"fasterrandom-worldgen" {
+		"rngoptimizer-worldgen" {
 			sourceSet sourceSets.worldgen
 		}
 	}
@@ -193,17 +193,17 @@ worldgenRuns.each { runName, cfg ->
 		ideConfigGenerated false
 		runDir "run/${runName}"
 		source sourceSets.worldgen
-		vmArg "-Dfasterrandom.worldgenDump=${dump.absolutePath}"
-		vmArg "-Dfasterrandom.worldgenRadius=${worldgenRadius}"
+		vmArg "-Drngoptimizer.worldgenDump=${dump.absolutePath}"
+		vmArg "-Drngoptimizer.worldgenRadius=${worldgenRadius}"
 		// One worldgen thread: with several, the order in which neighbouring chunks are decorated
 		// varies between runs, and some features (e.g. huge crimson fungi) depend on that order,
 		// so even two vanilla runs would differ. Single-threaded, generation is fully reproducible.
 		vmArg "-Dmax.bg.threads=1"
 		if (!cfg.mixins) {
-			vmArg "-Dfasterrandom.disableMixins=true"
+			vmArg "-Drngoptimizer.disableMixins=true"
 		}
 		if (worldgenDetail != null) {
-			vmArg "-Dfasterrandom.worldgenDetail=${worldgenDetail}"
+			vmArg "-Drngoptimizer.worldgenDetail=${worldgenDetail}"
 		}
 	}
 
@@ -237,9 +237,9 @@ tasks.named("runWorldgenModded") { mustRunAfter tasks.named("runWorldgenVanillaC
 
 tasks.register("checkWorldgenParity", JavaExec) {
 	group = "verification"
-	description = "Generates the same world with and without FasterRandom and checks they are identical."
+	description = "Generates the same world with and without RNG Optimizer and checks they are identical."
 	dependsOn worldgenRuns.keySet().collect { "run" + it.capitalize() }
 	classpath = sourceSets.worldgen.runtimeClasspath
-	mainClass = "fr.rx0kas.fasterrandom.worldgen.WorldgenDumpComparator"
+	mainClass = "fr.rx0kas.rngoptimizer.worldgen.WorldgenDumpComparator"
 	args worldgenRuns.keySet().collect { new File(worldgenOutDir, "${it}.txt").absolutePath }
 }

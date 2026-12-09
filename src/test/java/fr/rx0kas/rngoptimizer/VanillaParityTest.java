@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom;
+package fr.rx0kas.rngoptimizer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;

@@ -1,4 +1,4 @@
-package fr.rx0kas.fasterrandom.benchmark;
+package fr.rx0kas.rngoptimizer.benchmark;
 
 import java.util.concurrent.TimeUnit;
 import net.minecraft.util.RandomSource;
